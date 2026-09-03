@@ -9,7 +9,7 @@ pub const STEPS: Steps = &[
             async {
                 st.goto_port(12321, "/").await?;
                 (st.wd.find(By::Name("user")).await?)
-                    .send_keys("root")
+                    .send_keys("admin")
                     .await?;
                 (st.wd.find(By::Name("pass")).await?)
                     .send_keys(&st.pse.root_pass)
