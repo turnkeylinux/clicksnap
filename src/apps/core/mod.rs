@@ -1,5 +1,7 @@
-use super::App;
+use super::{generic::GenStep, App};
 
-// core only uses the default generic runners
-// there is also nothing to install
-pub static APP: App = App::default();
+pub static APP: App = App {
+    // Core has no application landing page. Its only web UI is Webmin.
+    skip: &[GenStep::Landing],
+    ..App::default()
+};
